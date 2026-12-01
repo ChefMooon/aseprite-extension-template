@@ -75,11 +75,11 @@ This generates a file like `build/my-extension-v1.0.0.aseprite-extension`.
 `build.py` does the following in order:
 
 1. Reads `name` and `version` from `package.json`
-2. Collects direct entries from `src/` (not nested directory contents)
-3. Includes `package.json` and `default-keys.aseprite-keys` when present
-4. Creates the `build/` directory if it doesn't exist
-5. Bundles everything into a ZIP archive with the `.aseprite-extension` extension
-6. Names the output: `{name}-v{version}.aseprite-extension`
+2. Creates the `build/` directory if it does not exist
+3. Collects direct entries from `src/` (not nested directory contents)
+4. Includes `package.json` and `default-keys.aseprite-keys` when present
+5. Names the output `{name}-v{version}.aseprite-extension`
+6. Bundles the entries into a ZIP archive with that name
 
 > **Tip:** You never need to maintain a manual file list. Just add files directly to `src/` and rebuild.
 
@@ -132,7 +132,7 @@ Run `python build.py` after changing the template, then install the generated `.
 
 ## Contributing
 
-See the agent instructions in `AGENTS.md` for guidance when working on this template.
+See the agent instructions in [AGENTS.md](AGENTS.md) for guidance when working on this template.
 
 ---
 

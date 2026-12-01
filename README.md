@@ -30,7 +30,7 @@
 
 ### Prerequisites
 
-- [Aseprite v1.2-beta10+](https://www.aseprite.org/)
+- [Aseprite v1.2-beta10+](https://www.aseprite.org/) (the first version with extension support)
 - [Python 3.6+](https://www.python.org/downloads/)
 
 ### Quickstart

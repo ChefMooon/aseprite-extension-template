@@ -4,7 +4,7 @@
 
 ## Features
 
-- **Zero-config bundling** — all files in `src/` are included automatically
+- **Zero-config bundling** — direct entries in `src/` are included automatically
 - **VS Code integration** — build with `Ctrl+Shift+B`
 - **Auto-versioned output** — output file is named using your `package.json` metadata
 - **Keyboard shortcut support** — optional `default-keys.aseprite-keys` file included
@@ -30,14 +30,14 @@
 
 ### Prerequisites
 
-- [Aseprite v1.2-beta10+](https://www.aseprite.org/)
+- [Aseprite](https://www.aseprite.org/) (the template does not specify a minimum version)
 - [Python 3.6+](https://www.python.org/downloads/)
 
 ### Quickstart
 
 **1. Write your extension**
 
-Add your Lua code to `src/init.lua`. Create additional `.lua` files in `src/` as needed — they'll be picked up automatically.
+Add your Lua code to `src/init.lua`. Create additional files directly in `src/` as needed — they will be picked up automatically. Nested directory contents are not collected.
 
 **2. Update your metadata**
 
@@ -75,13 +75,13 @@ This generates a file like `build/my-extension-v1.0.0.aseprite-extension`.
 `build.py` does the following in order:
 
 1. Reads `name` and `version` from `package.json`
-2. Recursively collects all files from `src/`
-3. Includes `package.json` and `default-keys.aseprite-keys` (if present)
+2. Collects direct entries from `src/` (not nested directory contents)
+3. Includes `package.json` and `default-keys.aseprite-keys` when present
 4. Creates the `build/` directory if it doesn't exist
 5. Bundles everything into a ZIP archive with the `.aseprite-extension` extension
 6. Names the output: `{name}-v{version}.aseprite-extension`
 
-> **Tip:** You never need to maintain a manual file list. Just add files to `src/` and rebuild.
+> **Tip:** You never need to maintain a manual file list. Just add files directly to `src/` and rebuild.
 
 ---
 
@@ -93,11 +93,11 @@ If your extension uses custom keybindings, define them in `default-keys.aseprite
 
 ## Automated Releases with GitHub Actions
 
-This template includes a GitHub Actions workflow (`.github/build.yml`) that automatically builds and publishes releases to GitHub when you push to the main branch.
+This template includes a GitHub Actions workflow at `.github/build.yml`. Place it at `.github/workflows/build.yml` in your project for GitHub to run it.
 
 ### How It Works
 
-The workflow triggers automatically when you push a commit with `[release]` in the commit message:
+Once placed in the workflows directory, the workflow runs its build job when a push to `main` has `[release]` in the head commit message:
 
 ```bash
 git commit -m "Added new feature [release]"
@@ -116,13 +116,23 @@ When triggered, the workflow:
 
 ### Setup
 
-The workflow is already configured and ready to use. Just make sure:
+To use the workflow, make sure:
 
 1. Your repository is on GitHub
 2. The `.github/workflows/build.yml` file is present
 3. Your `package.json` has valid `name` and `version` fields
 
-No additional configuration needed — pushing `[release]` to main will trigger the build and release automatically.
+The workflow also declares a manual dispatch trigger, but the build job is conditional on the head commit message containing `[release]`. The release uses the package version as its tag.
+
+---
+
+## Development
+
+Run `python build.py` after changing the template, then install the generated `.aseprite-extension` in Aseprite using the steps above to try your changes. This repository has no test suite.
+
+## Contributing
+
+See the agent instructions in `AGENTS.md` for guidance when working on this template.
 
 ---
 

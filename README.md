@@ -30,7 +30,7 @@
 
 ### Prerequisites
 
-- [Aseprite](https://www.aseprite.org/) (the template does not specify a minimum version)
+- [Aseprite v1.2-beta10+](https://www.aseprite.org/)
 - [Python 3.6+](https://www.python.org/downloads/)
 
 ### Quickstart
